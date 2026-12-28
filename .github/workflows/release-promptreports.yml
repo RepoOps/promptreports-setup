@@ -1,0 +1,45 @@
+name: Release promptreports
+
+# Stages a release on npm from CI, with no stored token. The version is not public
+# until a maintainer approves it with two-factor sign-in (see RELEASING.md).
+# Trusted publisher on npmjs.com: RepoOps / promptreports-setup / release-promptreports.yml / npm-release.
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: release-promptreports
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    environment: npm-release
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Use an npm that can stage a publish
+        run: |
+          npm install -g npm@11.21.3
+          npm --version
+      - name: Check the package before it leaves
+        run: node scripts/check-release.mjs
+      - name: Stage this version when it is new
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "promptreports@$v" version >/dev/null 2>&1; then
+            echo "promptreports@$v is already on npm; nothing to stage"
+            exit 0
+          fi
+          npm stage publish --access public
