@@ -1,0 +1,15 @@
+{
+  "name": "promptreports",
+  "version": "0.1.0",
+  "description": "One setup command for the PromptReports family. Run it on purpose: npx promptreports setup.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/RepoOps/promptreports-setup#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/RepoOps/promptreports-setup.git" },
+  "bugs": { "url": "https://github.com/RepoOps/promptreports-setup/security/advisories/new" },
+  "keywords": ["promptreports", "setup", "ai-agents", "mcp", "policy", "secrets"],
+  "bin": { "promptreports": "bin/promptreports.mjs" },
+  "files": ["bin", "src", "shared", "README.md"],
+  "engines": { "node": ">=20" },
+  "publishConfig": { "access": "public", "provenance": true }
+}
