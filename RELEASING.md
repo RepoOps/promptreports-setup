@@ -22,11 +22,13 @@ npm stage approve <stage-id>
 
 npm asks for your one-time code. To refuse a release, use `npm stage reject <stage-id>`.
 
+npm fixes a version's README when it is published, so a wrong README can only be corrected by a new version. Read the Status section of the README before you approve. It must say which version is current and must not call a released version a placeholder or pre-release.
+
 Before approving, look at what is staged: `npm stage download <stage-id>` fetches the tarball, and the README, `package.json` and file list should match the pull request you reviewed.
 
 ## Trust settings (set once on npmjs.com)
 
-- Trusted publisher: GitHub Actions, organization `RepoOps`, repository `promptreports-setup`, workflow `release-promptreports.yml`, environment `npm-release`.
+- Trusted publisher: GitHub Actions, organization `RepoOps`, repository `promptreports-setup`, workflow `release-promptreports.yml`. The workflow runs in the `npm-release` environment. The environment name is left blank on npmjs.com, so npm does not check it; to bind it, delete the trusted publisher and create it again with that name.
 - Allowed actions: stage publish only. Do not allow direct publish or dist-tag changes from CI.
 - Publishing access: require two-factor authentication and disallow bypass tokens.
 
