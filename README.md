@@ -12,7 +12,7 @@ It shows names of what it finds. It never shows values.
 
 ## Status
 
-This package is in pre-release. Version 0.0.1 on npm is a placeholder that holds the name. The first real release will come from CI with provenance, and this README describes that release.
+Version 0.1.0 was the first release. It was built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not.
 
 What works in the first release:
 
