@@ -20,5 +20,8 @@ export async function main(argv = process.argv.slice(2)) {
   if (cmd === "doctor") { await doctor({ home, repos: [process.cwd()] }); return 0; }
   if (cmd === "undo") { undo({ home }); return 0; }
   console.log("promptreports setup | doctor | undo\nRun `npx promptreports setup` yourself, in your own terminal.");
+  if (cmd && ["workflows", "login", "logout", "mcp", "install", "uninstall", "verify", "model-keys"].includes(cmd)) {
+    console.log(`"${cmd}" is a command of the promptcompute package: npx -p promptcompute promptreports ${argv.join(" ")}`);
+  }
   return cmd ? 2 : 0;
 }
