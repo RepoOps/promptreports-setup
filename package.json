@@ -1,6 +1,6 @@
 {
   "name": "promptreports",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "One setup command for the PromptReports family. Run it on purpose: npx promptreports setup.",
   "type": "module",
   "license": "MIT",

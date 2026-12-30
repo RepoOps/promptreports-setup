@@ -12,9 +12,9 @@ It shows names of what it finds. It never shows values.
 
 ## Status
 
-Version 0.1.0 was the first release. It was built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not.
+The current release is 0.1.3. Version 0.1.0 was the first. Each release is built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not.
 
-What works in the first release:
+What works:
 
 - Name-only discovery of your AI tools, repos, MCP servers and the services your `.env` files point to.
 - Browser sign-in, then a plan screen that lists every call and every file before anything runs.
@@ -28,6 +28,16 @@ What is not available yet, and says so when you reach it:
 - Rotating a key after it moves to the family vault. The command fails closed with "Rotation is not available yet" and never touches the file that holds the key.
 - Brain steps that depend on the RepoOps adopt engine, until that engine is published as a bundle. Without it, those steps stop with a clear message.
 - Stage profiles (founder, startup, growth, enterprise) and the gap check. These are designed and not built.
+
+## Coming next
+
+These are plans, not features. None is built yet and none has a date. When one ships it moves up into "What works" at the release that carries it, and this section is rewritten at every release.
+
+- **One ordered flow from a new account to a first working run.** Account creation or sign-in, joining an existing organization instead of creating a second one, plan and payment, discovery, policy, the brain, keys and connections, connecting each assistant, and a proof run that shows a new assistant working in each product. Each step would have a target time; a target is a measure for us, never a promise to you.
+- **Stage profiles and the gap check.** You pick founder, startup, growth or enterprise on the plan screen, and setup names what is missing for that stage (no approvals, secrets in `.env` files, no run contracts) before it turns anything on. It would show a plan first and never change a file without showing the change.
+- **Reading the master plan `policyascode` writes.** If your repo has one, setup would start from it. If not, it would tell you the step that makes one.
+- **Billing costs from the vendors you use.** Connect Vercel, GitHub, Railway, Claude, OpenAI, OpenRouter and others once in PromptReports, and every family product reads the same costs, each organization seeing only its own.
+- **Key rotation** after a key moves to the family vault.
 
 ## Before you run it
 
@@ -61,6 +71,7 @@ You can stop at any step. A second run changes nothing that is already in place.
 | `promptreports setup` | The setup described above. It refuses to run in CI, without a terminal, and inside an agent session. |
 | `promptreports doctor` | Reports the state of the brain loop for the current repo. It changes nothing. |
 | `promptreports undo` | Removes only what setup wrote. If you changed an entry that setup wrote, undo leaves your version. |
+| `workflows`, `login`, `logout`, `mcp`, `install`, `uninstall`, `verify`, `model-keys` | These belong to the `promptcompute` package. `promptreports` does not run them; it prints the line that does, `npx -p promptcompute promptreports <command>`. |
 
 ## What it reads, sends and writes
 
