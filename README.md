@@ -12,9 +12,9 @@ It shows names of what it finds. It never shows values.
 
 ## Status
 
-Version 0.1.0 was the first release. It was built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not.
+The current release is 0.1.3. Version 0.1.0 was the first. Each release is built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not.
 
-What works in the first release:
+What works:
 
 - Name-only discovery of your AI tools, repos, MCP servers and the services your `.env` files point to.
 - Browser sign-in, then a plan screen that lists every call and every file before anything runs.
@@ -61,6 +61,7 @@ You can stop at any step. A second run changes nothing that is already in place.
 | `promptreports setup` | The setup described above. It refuses to run in CI, without a terminal, and inside an agent session. |
 | `promptreports doctor` | Reports the state of the brain loop for the current repo. It changes nothing. |
 | `promptreports undo` | Removes only what setup wrote. If you changed an entry that setup wrote, undo leaves your version. |
+| `workflows`, `login`, `logout`, `mcp`, `install`, `uninstall`, `verify`, `model-keys` | These belong to the `promptcompute` package. `promptreports` does not run them; it prints the line that does, `npx -p promptcompute promptreports <command>`. |
 
 ## What it reads, sends and writes
 
