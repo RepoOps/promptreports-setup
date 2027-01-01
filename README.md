@@ -17,7 +17,7 @@ The current release is 0.1.3. Version 0.1.0 was the first. Each release is built
 What works:
 
 - Name-only discovery of your AI tools, repos, MCP servers and the services your `.env` files point to.
-- Browser sign-in, then a plan screen that lists every call and every file before anything runs.
+- A plan screen that lists every call and every file before anything runs. Browser sign-in is not switched on yet: in 0.1.3 it does not complete, so setup cannot connect your account today.
 - One family MCP entry for each assistant it finds. Claude Code and Cursor are written for you. Codex, Copilot and Devin are listed so you can connect them by hand.
 - The brain step for each repo you tick: hooks, lessons blocks and pages that cite their source files, and the setting that turns on Claude Code's memory.
 - A nightly job for the brain loop, using Task Scheduler on Windows, launchd on macOS or a systemd user timer on Linux.
@@ -49,7 +49,7 @@ These are plans, not features. None is built yet and none has a date. When one s
 ## What happens when you run it
 
 1. **Discover.** It lists the AI tools on the machine, local repos, MCP server names in your config files, and the variable names in files such as `.env` and `.env.local`. It cuts each line at the first equals sign and keeps the name.
-2. **Sign in.** Your browser opens. Setup uses OAuth with PKCE and a loopback callback, so no password or card ever goes through the terminal.
+2. **Sign in.** Your browser opens. Setup uses OAuth with PKCE and a loopback callback, so no password or card ever goes through the terminal. (This sign-in is waiting to be switched on; in 0.1.3 it does not complete.)
 3. **Plan.** A plan screen lists every call setup will make and every file it will write. Nothing runs before you read it. `--yes` never moves a secret.
 4. **Connect assistants.** For each assistant you tick, it adds one entry that points at the family MCP server. The entry holds a URL and no key.
 5. **Set up the brain.** For each repo you tick, it installs the hooks, adds the lessons blocks to `CLAUDE.md` and `AGENTS.md`, seeds pages from sources it can cite, and installs the nightly job.
