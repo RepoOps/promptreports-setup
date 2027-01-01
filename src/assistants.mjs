@@ -1,30 +1,26 @@
-// 19.11: for each assistant found, add the one family MCP server and register the
-// assistant as an agent. Exactly one MCP entry per assistant, never one per product.
-// The entry holds a URL only: the assistant signs in to the family server itself with
-// OAuth, so no key is written to any config file.
-import { join } from "node:path";
+// 19.11 and wp-201 44.50: for each assistant found, the local signing server as its one
+// promptreports entry, and one agent of its own. The entry is a local command: it holds no key.
 import { FAMILY_MCP_URL } from "./family.mjs";
+import { targets } from "./clients.mjs";
+import { readRecord } from "./systems.mjs";
 import { currentValue } from "./jsonfile.mjs";
 
-export const ENTRY_NAME = "promptreports";
-export const ENTRY = Object.freeze({ type: "http", url: FAMILY_MCP_URL });
+const SYSTEMS = { "Claude Code": "claude-code", Codex: "codex", Cursor: "cursor", Copilot: "copilot", "Factory Droid": "droid" };
 const PER_PRODUCT = /(^|\.)(mcp\.)?(repoops|contextfile|commitops|promptcompute|aisourceoftruth|salesascode)\.(ai|com)/i;
 
-/** The config file each assistant reads, or null when it has no local file setup can edit. */
+/** The user level config of one assistant, or null when setup cannot edit it. */
 export function configFor(tool, home) {
-  switch (tool) {
-    case "Claude Code": return { file: join(home, ".claude.json"), path: ["mcpServers", ENTRY_NAME] };
-    case "Cursor": return { file: join(home, ".cursor", "mcp.json"), path: ["mcpServers", ENTRY_NAME] };
-    default: return null; // Codex (TOML), Copilot and Devin: shown in the plan as "add by hand"
-  }
+  return SYSTEMS[tool] ? targets(SYSTEMS[tool], { home, cwd: home })[0] : null;
 }
 
 export function assistantSteps({ tools, home }) {
   return tools.map((tool) => {
     const cfg = configFor(tool, home);
-    if (!cfg) return { tool, file: null, action: "none", note: `${tool}: no file setup can edit safely; connect ${FAMILY_MCP_URL} in its settings` };
-    const have = currentValue(cfg.file, cfg.path);
-    return { tool, ...cfg, action: have && JSON.stringify(have) === JSON.stringify(ENTRY) ? "present" : "add" };
+    if (!cfg) return { tool, file: null, action: "none", note: `${tool}: no file setup can edit safely; for an MCP client of your own run promptreports setup --assistant <name>` };
+    const system = SYSTEMS[tool];
+    const have = cfg.format === "json" ? currentValue(cfg.file, cfg.path) : undefined;
+    const done = Boolean(have?.command && have.args?.includes("--system") && readRecord(home, system)?.grants?.length);
+    return { tool, system, ...cfg, action: done ? "present" : "add" };
   });
 }
 

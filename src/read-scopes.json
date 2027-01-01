@@ -1,0 +1,1863 @@
+{
+  "about": "Every read tool on the family MCP host with every switch on, the scope its product token needs, and the smallest set of scopes that covers them all. Written by packages/family-host/src/family-read-scopes.test.ts with UPDATE_RECORDED=1. `promptreports setup` asks for read_set.",
+  "read_set": [
+    "aisot:read",
+    "commitops:read",
+    "commitops:trust_packet.read",
+    "contextfile:memory:read",
+    "contextfile:read:artifact",
+    "contextfile:read:trust",
+    "contextfile:read:wiki",
+    "promptcompute:read",
+    "promptreports:read",
+    "repoops:read",
+    "salesascode:read"
+  ],
+  "tools": [
+    {
+      "tool": "aisot_assess",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_export_bundle",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_accounting",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_billing",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_certificate",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_checkpoint",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_consistency_proof",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_events",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_impact",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_inclusion_proof",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_keys",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_launch",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_lineage",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_me",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_model_changes",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_model_diff",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_pricing",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_receipt",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_research_call",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_root",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_scorecard",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_state",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_transparency_proof",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_get_witness",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_lookup",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_resolve_record",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_search_records",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_verify_batch",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_verify_investor_update",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_verify_packet",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_verify_signature",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "aisot_verify_transparency",
+      "product": "aisot",
+      "scope": "aisot:read"
+    },
+    {
+      "tool": "commitops_account_scoreboard",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_agent_scoreboard",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_before_you_message",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_can_we_promise",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_check_claim",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_cost_per_kept_promise",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_current_plan",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_describe_world",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_disconnect_preview",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_export_entitlement_drift",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_export_ledger",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_export_trust_packet_promises",
+      "product": "commitops",
+      "scope": "commitops:trust_packet.read"
+    },
+    {
+      "tool": "commitops_first_run_summary",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_gaps",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_account",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_adoption",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_agent_usage",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_analytics_setting",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_ask",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_assertion",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_audit_export",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_billing_home",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_capability",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_claim",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_correction_reach",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_counterparty_timeline",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_delivery_evidence",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_delivery_run",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_digest",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_entitlement",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_evidence_playback",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_family_measures",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_family_memory",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_family_sharing",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_family_statement",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_family_trust",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_forecast",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_forecast_accuracy",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_promise",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_promise_page",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_promptreports_account",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_promptreports_provisioning",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_review",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_scim",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_sibling_forecast_accuracy",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_sso",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_tell_batch",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_two_factor_policy",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_workspace",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_get_write_back",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_gitlab_webhook_setup",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_investor_update_promises",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_ledger_overview",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_ledger_totals",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_accounts",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_asks",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_assertions",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_auto_kept",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_candidates",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_capabilities",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_capability_demand",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_claim_candidates",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_claim_surfaces",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_claims",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_contract_terms",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_credentials",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_crms",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_customer_escalations",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_deals",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_delivery_runs",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_documents",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_entitlement_drift",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_events",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_family_audit",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_family_imports",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_invitations",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_link_proposals",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_not_adopted",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_outcome_deals",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_overclaims",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_principals",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_promise_verdicts",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_promise_work",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_recordings",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_release_proposals",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_release_sources",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_renewals",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_sales_demand",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_sibling_feeds",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_sources",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_teams",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_ticket_sources",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_usage_sources",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_vendor_keys",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_verdict_registrations",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_waiting_on_them",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_work_backfills",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_list_work_items",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_lookup_promised",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_outcomes_overview",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_plan_grid",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_product_health",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_promised_not_started",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_promises_for_work",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_setup_progress",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_shipped_not_told",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_simulate_deal",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_simulate_slip",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_spend_this_month",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_what_did_we_tell",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "commitops_whoami",
+      "product": "commitops",
+      "scope": "commitops:read"
+    },
+    {
+      "tool": "contextfile_artifacts_get",
+      "product": "contextfile",
+      "scope": "contextfile:read:artifact"
+    },
+    {
+      "tool": "contextfile_artifacts_search",
+      "product": "contextfile",
+      "scope": "contextfile:read:artifact"
+    },
+    {
+      "tool": "contextfile_ask_memory",
+      "product": "contextfile",
+      "scope": "contextfile:memory:read"
+    },
+    {
+      "tool": "contextfile_claims_verify",
+      "product": "contextfile",
+      "scope": "contextfile:read:artifact"
+    },
+    {
+      "tool": "contextfile_context_load",
+      "product": "contextfile",
+      "scope": "contextfile:read:artifact"
+    },
+    {
+      "tool": "contextfile_context_packet",
+      "product": "contextfile",
+      "scope": "contextfile:read:artifact"
+    },
+    {
+      "tool": "contextfile_context_search",
+      "product": "contextfile",
+      "scope": "contextfile:read:artifact"
+    },
+    {
+      "tool": "contextfile_launch_proof",
+      "product": "contextfile",
+      "scope": "contextfile:read:artifact"
+    },
+    {
+      "tool": "contextfile_list_memory_proposals",
+      "product": "contextfile",
+      "scope": "contextfile:memory:read"
+    },
+    {
+      "tool": "contextfile_trust_get",
+      "product": "contextfile",
+      "scope": "contextfile:read:trust"
+    },
+    {
+      "tool": "contextfile_wiki_ask",
+      "product": "contextfile",
+      "scope": "contextfile:read:wiki"
+    },
+    {
+      "tool": "contextfile_world_get",
+      "product": "contextfile",
+      "scope": "contextfile:read:artifact"
+    },
+    {
+      "tool": "find_use_case",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    },
+    {
+      "tool": "get_record",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    },
+    {
+      "tool": "get_run",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    },
+    {
+      "tool": "get_usage",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    },
+    {
+      "tool": "get_use_case",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    },
+    {
+      "tool": "get_workflow",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    },
+    {
+      "tool": "list_runs",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    },
+    {
+      "tool": "list_workflows",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    },
+    {
+      "tool": "promptcompute_compare_companies",
+      "product": "promptcompute",
+      "scope": "promptcompute:read"
+    },
+    {
+      "tool": "promptcompute_get_approval",
+      "product": "promptcompute",
+      "scope": "promptcompute:read"
+    },
+    {
+      "tool": "promptcompute_get_run",
+      "product": "promptcompute",
+      "scope": "promptcompute:read"
+    },
+    {
+      "tool": "promptcompute_get_score",
+      "product": "promptcompute",
+      "scope": "promptcompute:read"
+    },
+    {
+      "tool": "promptcompute_list_action_types",
+      "product": "promptcompute",
+      "scope": "promptcompute:read"
+    },
+    {
+      "tool": "promptcompute_list_resource_lessons",
+      "product": "promptcompute",
+      "scope": "promptcompute:read"
+    },
+    {
+      "tool": "promptcompute_list_runs",
+      "product": "promptcompute",
+      "scope": "promptcompute:read"
+    },
+    {
+      "tool": "promptcompute_list_workflows",
+      "product": "promptcompute",
+      "scope": "promptcompute:read"
+    },
+    {
+      "tool": "promptcompute_whoami",
+      "product": "promptcompute",
+      "scope": "promptcompute:read"
+    },
+    {
+      "tool": "repoops_ai_calls",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_ask_brain",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_ask_graph",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_before_i_edit",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_billing_guard",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_build_graph_context",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_causal_blast_radius",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_check_session_overlap",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_count_brain",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_describe_analytics",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_describe_tool",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_export_okf",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_account_incidents",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_accountability_loops",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_agent_blast_radius",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_agent_handoff",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_agent_incidents",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_agent_parity",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_agent_scorecards",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_ai_incident_case",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_benchmark_release",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_brain_file",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_brief_effect",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_brief_inputs",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_brief_outcomes",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_brief_plays",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_brief_spend",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_claimable_task",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_cost_recommendations",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_fix_packets",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_for_review",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_gate_metrics",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_held_write",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_incident_attribution",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_incident_evidence",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_incident_recovery",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_issues",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_lesson_policy_proposal",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_lesson_recurrence",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_load_audit",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_merge_backtest",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_next",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_pre_edit_context",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_problem",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_prod_incidents",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_release_trace",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_review_load",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_routine_record",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_run_diagnosis",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_service",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_service_dependents",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_session_outcomes",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_session_turns",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_shipped_capabilities",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_snapshot",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_team_adoption",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_triage_evidence",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_triage_outcomes",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_trust_packet_incidents",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_get_weekly_brief",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_is_this_safe_to_merge",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_active_sessions",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_ai_incident_cases",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_least_agency_suggestions",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_pending_questions",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_queue",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_routes",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_routines",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_saved_queries",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_services",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_sessions",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_unverified_commits",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_list_updates",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_mcp_inventory",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_next_session_briefing",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_pending_deploy_risk",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_policy_check",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_read_route",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_run_saved_query",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_sample_agent_sessions",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_search",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_search_brain",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_search_logs",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_search_sessions",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_search_telemetry",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_session_signals",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_spend_efficiency",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_spend_outcome",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_spend_topics",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_telemetry_daily",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_telemetry_rollup",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_temporal_patterns",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_tool_inventory",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_what_did_my_agents_do",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "repoops_why_did_this_break",
+      "product": "repoops",
+      "scope": "repoops:read"
+    },
+    {
+      "tool": "salesascode_answer_about_account",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_answer_across_org",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_bdr_awareness",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_bdr_call_dispositions",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_check_deal_brief",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_check_entitlement",
+      "product": "salesascode",
+      "scope": "salesascode:read"
+    },
+    {
+      "tool": "salesascode_cost_per_outcome",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_crm_read",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_attribution",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_board_narrative",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_board_narrative_prefill",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_cac_allocation",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_cac_prefill",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_capacity",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_cockpit",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_cockpit_prefill",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_data_quality",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_efficiency",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_efficiency_prefill",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cro_win_loss",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cs_churn",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cs_health",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cs_renewals",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cs_touch_tiers",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_cs_value_health",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_explain_prediction",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_activity",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_audience",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_campaign",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_data_held",
+      "product": "salesascode",
+      "scope": "salesascode:brief.read"
+    },
+    {
+      "tool": "salesascode_get_deal",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_finding",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_issues",
+      "product": "salesascode",
+      "scope": "salesascode:brief.read"
+    },
+    {
+      "tool": "salesascode_get_market_map",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_next",
+      "product": "salesascode",
+      "scope": "salesascode:brief.read"
+    },
+    {
+      "tool": "salesascode_get_org_directory",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_people_views",
+      "product": "salesascode",
+      "scope": "salesascode:read"
+    },
+    {
+      "tool": "salesascode_get_role",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_round_log",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_signal_catalog",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_skill_run",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_get_snapshot",
+      "product": "salesascode",
+      "scope": "salesascode:brief.read"
+    },
+    {
+      "tool": "salesascode_gtm_awareness",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_gtm_coverage",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_gtm_readiness",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_gtm_score",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_gtm_signal_query",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_investor_update_forecast",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_launch_readiness",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_launch_review_30",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_leader_forecast_slip",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_leader_outcome_traits",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_leader_team_behaviors",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_leader_team_inspection",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_lint_draft",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_audiences",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_drafts",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_findings",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_health",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_held",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_intent",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_renewals",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_replies",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_roles",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_sessions",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_signals",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_list_skill_runs",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_partner_cosell",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_partner_warm_leads",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_person_data",
+      "product": "salesascode",
+      "scope": "salesascode:brief.read"
+    },
+    {
+      "tool": "salesascode_plan_data_deletion",
+      "product": "salesascode",
+      "scope": "salesascode:brief.read"
+    },
+    {
+      "tool": "salesascode_predict_deal",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_published_grades",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_pull_brief",
+      "product": "salesascode",
+      "scope": "salesascode:brief.read"
+    },
+    {
+      "tool": "salesascode_pull_config",
+      "product": "salesascode",
+      "scope": "salesascode:read"
+    },
+    {
+      "tool": "salesascode_read_account",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_sales_call_scores",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_sales_claims",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_sales_deal_coach",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_sales_deal_inspection",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_sales_relationship_map",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_se_answer_library",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_se_demo_storyline",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_se_questionnaire_assist",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_se_warm_cache",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_search",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_simulate_quarter",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_start_connection",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_studio_attribution",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_studio_list_drafts",
+      "product": "salesascode",
+      "scope": "salesascode:read"
+    },
+    {
+      "tool": "salesascode_studio_warm_leads",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_support_deflection",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_support_escalations",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_support_load",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_team_member_summary",
+      "product": "salesascode",
+      "scope": "salesascode:read"
+    },
+    {
+      "tool": "salesascode_team_rollup",
+      "product": "salesascode",
+      "scope": "salesascode:read"
+    },
+    {
+      "tool": "salesascode_verify_session",
+      "product": "salesascode",
+      "scope": "salesascode:read"
+    },
+    {
+      "tool": "salesascode_whatif_deal",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "salesascode_write_deal_brief",
+      "product": "salesascode",
+      "scope": "salesascode:account.read"
+    },
+    {
+      "tool": "search_tools",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    },
+    {
+      "tool": "validate_workflow",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    },
+    {
+      "tool": "whoami",
+      "product": "promptreports",
+      "scope": "promptreports:read"
+    }
+  ]
+}

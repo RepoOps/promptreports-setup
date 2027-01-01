@@ -6,37 +6,80 @@ Set up the PromptReports family on your machine, once, on purpose.
 npx promptreports setup
 ```
 
-`promptreports` is the second step of the PromptReports family setup. It looks at what is on your machine, shows you a plan of everything it will call and every file it will write, and only then connects your AI coding assistants, your repos and your services to the family, through one MCP server and one sign-in.
+`promptreports` is the second step of the PromptReports family setup. It looks at what is on your machine, shows you a plan of everything it will call and every file it will write, and only then connects your AI coding assistants to the family, each as its own agent with its own key, through one local server.
 
 It shows names of what it finds. It never shows values.
 
 ## Status
 
-The current release is 0.1.3. Version 0.1.0 was the first. Each release is built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not.
+The current release is 0.1.4. Version 0.1.0 was the first. Each release is built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not. [CHANGELOG.md](./CHANGELOG.md) says what changed.
 
 What works:
 
-- Name-only discovery of your AI tools, repos, MCP servers and the services your `.env` files point to.
-- A plan screen that lists every call and every file before anything runs. Browser sign-in is not switched on yet: in 0.1.3 it does not complete, so setup cannot connect your account today.
-- One family MCP entry for each assistant it finds. Claude Code and Cursor are written for you. Codex, Copilot and Devin are listed so you can connect them by hand.
-- The brain step for each repo you tick: hooks, lessons blocks and pages that cite their source files, and the setting that turns on Claude Code's memory.
-- A nightly job for the brain loop, using Task Scheduler on Windows, launchd on macOS or a systemd user timer on Linux.
+- Sign-in at PromptReports ID. Setup prints a link that PromptReports ID accepts for this package. In 0.1.3 the sign-in did not complete.
+- Name-only discovery of your AI tools, repos and MCP server names, and a plan screen that lists calls and files before anything runs.
+- A local server that signs each call as an agent, with its key in your operating system key store. The product tools (memory, RepoOps, CommitOps, Sales as Code, AI Source of Truth) need it.
+- One `promptreports` entry for Claude Code, Codex, Cursor, GitHub Copilot or Factory Droid. For another MCP client, setup prints the entry for you to add.
 - `promptreports doctor` and `promptreports undo`.
 
-What is not available yet, and says so when you reach it:
+What has not been shown yet: a person finishing the sign-in with this release, and any assistant calling the live family through the local server. Both are tested with stand-ins only.
 
-- Rotating a key after it moves to the family vault. The command fails closed with "Rotation is not available yet" and never touches the file that holds the key.
-- Brain steps that depend on the RepoOps adopt engine, until that engine is published as a bundle. Without it, those steps stop with a clear message.
+What does not work yet:
+
+- Registering an agent with a typed code. Until it is switched on, setup asks you to paste a promptcompute API key once.
+- The brain step. The RepoOps adopt engine is not in this package, so that step stops with a message after the second sign-in. It installs no hooks, lessons blocks, pages, memory setting or nightly job, and `doctor` reports "half on".
+- Offering your services. Setup does not read the family's list of services correctly, so it names none and moves no key.
+- Rotating a key. It fails closed with "Rotation is not available yet".
 - Stage profiles (founder, startup, growth, enterprise) and the gap check. These are designed and not built.
+
+## Your assistant as its own agent
+
+Product tools (memory, RepoOps, CommitOps, Sales as Code, AI Source of Truth) act as an agent, so every call must be signed with that agent's key. A standard MCP sign-in cannot do that. A local server from this package does.
+
+```
+npx promptreports setup --assistant droid
+```
+
+Use `claude-code`, `codex`, `cursor`, `copilot`, `droid`, or a name of your own for any other MCP client. Each gets its own agent, key and approval, so you can revoke one and keep the rest. Setup shows the calls and files first, then:
+
+1. Makes an Ed25519 key and keeps it in your operating system key store: DPAPI on Windows, Keychain on macOS, Secret Service on Linux. If none answers, the key is encrypted under a passphrase you set in `PROMPTREPORTS_KEY_PASSPHRASE`, or nothing is written.
+2. Asks for a promptcompute API key (`agents:write`) that you paste once and that is not kept, and registers the agent.
+3. Shows a code. In your browser you type it and approve the agent's scopes, or refuse. A refused agent stays registered with no access until you revoke it.
+4. Adds one `promptreports` server to the client, for your user or for the project (you choose). The entry is a command and holds no key.
+5. Makes one signed `whoami` call to check it.
+
+When the server offers registration by typed code (it does not today), step 2 needs no API key: you check the key's fingerprint and approve the agent and its scopes on one screen, and a refusal registers nothing.
+
+The agent asks for read scopes only, the ones the family's read tools need. Add `--allow-writes` if it should also ask for approvals and report runs (`promptreports:write` and `promptcompute:write`).
+
+The client then starts `promptreports mcp --system <name>`. A system without MCP can run `promptreports serve --system <name>`: `POST /call` with `{"tool": "...", "arguments": {}}` on `127.0.0.1`, with a bearer token. It refuses browser requests.
+
+The server signs only for `accounts.promptreports.ai`, `mcp.promptreports.ai` and `api.promptcompute.ai`, and takes no option that changes that. Tool results reach your assistant as data. A program that runs as your user can start the server too, so revoke the agent if you do not trust what runs there.
+
+`promptreports undo --assistant <name>` removes that system's entry, key and record. The agent stays registered until you revoke it on its page.
+
+| System | Tested against the live family |
+| --- | --- |
+| Factory Droid | Not yet through this server |
+| Claude Code | Not yet |
+| Codex | Not yet |
+| Cursor | Not yet |
+| GitHub Copilot | Not yet |
+| Other MCP clients and the local API | Not yet |
 
 ## Coming next
 
-These are plans, not features. None is built yet and none has a date. When one ships it moves up into "What works" at the release that carries it, and this section is rewritten at every release.
+These are not in this release, and none has a date. When one ships it moves up into "What works" at the release that carries it, and this section is rewritten at every release.
 
+- **Every `policyascode` command from this package.** `promptreports` would depend on `policyascode` and run its commands, with no second copy of the code. Today you run it on its own, with `npx policyascode`.
+- **Registering an agent with a typed code,** with no API key to paste.
+- **The brain step,** once the RepoOps adopt engine ships in this package: hooks, lessons blocks, pages that cite their source files and the nightly job.
+- **Offering the services your `.env` files name,** by OAuth first, or by one call that hands a key to the family vault if you say yes.
 - **One ordered flow from a new account to a first working run.** Account creation or sign-in, joining an existing organization instead of creating a second one, plan and payment, discovery, policy, the brain, keys and connections, connecting each assistant, and a proof run that shows a new assistant working in each product. Each step would have a target time; a target is a measure for us, never a promise to you.
 - **Stage profiles and the gap check.** You pick founder, startup, growth or enterprise on the plan screen, and setup names what is missing for that stage (no approvals, secrets in `.env` files, no run contracts) before it turns anything on. It would show a plan first and never change a file without showing the change.
 - **Reading the master plan `policyascode` writes.** If your repo has one, setup would start from it. If not, it would tell you the step that makes one.
 - **Billing costs from the vendors you use.** Connect Vercel, GitHub, Railway, Claude, OpenAI, OpenRouter and others once in PromptReports, and every family product reads the same costs, each organization seeing only its own.
+- **The first things to do, ranked.** Setup and `promptreports doctor` would end with the few steps to do first, ordered by how many other steps each one frees, from the same ranking the master plan and `policyascode next` use. It counts only dependencies that are written down, and says so.
 - **Key rotation** after a key moves to the family vault.
 
 ## Before you run it
@@ -44,24 +87,22 @@ These are plans, not features. None is built yet and none has a date. When one s
 - Node 20 or newer.
 - A terminal that you are using. Setup refuses to run without one.
 - A PromptReports account. You create it, or sign in to it, in your browser during setup. Customers in the United States only for now.
-- Optional, and first in the family: `npx policyascode init`. It is offline, needs no account, and writes a `POLICY.md` for your repo. Setup reads it if it is there.
+- Optional, and first in the family: `npx policyascode init`. It is offline, needs no account, and writes a `POLICY.md` for your repo.
 
 ## What happens when you run it
 
-1. **Discover.** It lists the AI tools on the machine, local repos, MCP server names in your config files, and the variable names in files such as `.env` and `.env.local`. It cuts each line at the first equals sign and keeps the name.
-2. **Sign in.** Your browser opens. Setup uses OAuth with PKCE and a loopback callback, so no password or card ever goes through the terminal. (This sign-in is waiting to be switched on; in 0.1.3 it does not complete.)
-3. **Plan.** A plan screen lists every call setup will make and every file it will write. Nothing runs before you read it. `--yes` never moves a secret.
-4. **Connect assistants.** For each assistant you tick, it adds one entry that points at the family MCP server. The entry holds a URL and no key.
-5. **Set up the brain.** For each repo you tick, it installs the hooks, adds the lessons blocks to `CLAUDE.md` and `AGENTS.md`, seeds pages from sources it can cite, and installs the nightly job.
-6. **Link accounts.** It links the brain to your ContextFile account and approvals to PromptCompute, as separate steps in the same plan.
-7. **Offer your services.** For each service it found, it offers OAuth first. A key found in a file is only a prompt to connect that service properly. If a service has no OAuth, and you say yes, one https call hands the key to the family vault.
+1. **Sign in.** Your browser opens at PromptReports ID, from a link setup prints. Setup uses OAuth with PKCE and a loopback callback, so no password or card ever goes through the terminal. It asks to read.
+2. **Discover.** It lists the AI tools on the machine, local repos, MCP server names in your config files, and the variable names in files such as `.env` and `.env.local`. It cuts each line at the first equals sign and keeps the name.
+3. **Plan.** It asks which repos to use, then lists the calls it will make and the files it will write. No step runs before you say yes.
+4. **Connect assistants.** For each assistant it finds, it runs the steps in the section above. The entry it writes is a command that starts the local server, and holds no key.
+5. **Brain and links.** The brain step asks you to sign in a second time to allow writes, then stops, as Status says. The links step reads one approval record and notes the link in `~/.promptreports/`.
 
 You can stop at any step. A second run changes nothing that is already in place.
 
 ## What you can do afterward
 
-- Connect an assistant or an agent runtime to the family through the one MCP server, an API key, or a webhook.
-- Run `promptreports doctor` any time to see the state of the brain loop on one screen: hooks present, repo tracked, background job running, key assigned, the date of the last nightly pass, and lessons waiting. It says "half on" when any part is missing and names the fix.
+- Use the family tools from the assistant you connected.
+- Run `promptreports doctor` to see the state of the brain loop for the current repo. It says "half on" when a part is missing, which it will until the brain step ships.
 - Run `promptreports undo` to remove what setup wrote.
 
 ## Commands
@@ -69,17 +110,20 @@ You can stop at any step. A second run changes nothing that is already in place.
 | Command | What it does |
 | --- | --- |
 | `promptreports setup` | The setup described above. It refuses to run in CI, without a terminal, and inside an agent session. |
+| `promptreports setup --assistant <name>` | Connects one assistant or system as its own agent (source only, see above). With `--allow-writes`, it also asks for the two write scopes. |
+| `promptreports mcp --system <name>` | The local signing server an MCP client starts. |
+| `promptreports serve --system <name>` | The same calls as a local API on `127.0.0.1`. |
 | `promptreports doctor` | Reports the state of the brain loop for the current repo. It changes nothing. |
 | `promptreports undo` | Removes only what setup wrote. If you changed an entry that setup wrote, undo leaves your version. |
-| `workflows`, `login`, `logout`, `mcp`, `install`, `uninstall`, `verify`, `model-keys` | These belong to the `promptcompute` package. `promptreports` does not run them; it prints the line that does, `npx -p promptcompute promptreports <command>`. |
+| `workflows`, `login`, `logout`, `mcp` without `--system`, `install`, `uninstall`, `verify`, `model-keys` | These belong to the `promptcompute` package. `promptreports` does not run them; it prints the line that does, `npx -p promptcompute promptreports <command>`. |
 
 ## What it reads, sends and writes
 
-**Reads.** Names only: AI tools, repos, MCP server names and variable names. It skips links, runs no program, and stops at a depth, a file count and a time limit. The one time it reads a value is when you say yes to moving that one key to the family vault, and the value stays in memory.
+**Reads.** Names only: AI tools, repos, MCP server names and variable names. Discovery skips links, runs no program, and stops at a depth, a file count and a time limit. It reads no value from your `.env` files in this release.
 
-**Sends.** Only the calls the plan screen listed, to PromptReports hosts. It registers your assistants as agents, asks which services exist, links your accounts, assigns a model key for the nightly pass, and, only for a service you said yes to, makes the single vault call. It never follows a redirect, never retries a key at another host, and error text carries the tool and the status, never a body.
+**Sends.** Only the calls the plan screen listed, to PromptReports and promptcompute hosts. It signs you in, asks which services exist, registers your assistants as agents and reads one approval record. It never follows a redirect, never retries a key at another host, and error text carries the tool and the status, never a body.
 
-**Writes.** The files the plan listed, and a record in `~/.promptreports/` that never lives in a repo. It never edits or deletes a `.env` file. A lesson drafted by the nightly pass stays off until a person turns it on.
+**Writes.** The files the plan listed, the agent's key in your key store, and records in `~/.promptreports/` that never live in a repo. It never edits or deletes a `.env` file.
 
 ## Why you can trust it
 
@@ -103,7 +147,7 @@ The first shows that there is no install script and no dependency, and the secon
 ## If something goes wrong
 
 - **"Setup refuses to run."** You are in CI, without a terminal, or in an agent session. Open your own terminal and run it there.
-- **`doctor` says "half on".** It names the missing part and the fix. Run `setup` again, since a second run adds only what is missing.
+- **`doctor` says "half on".** It names the missing part. The parts the brain step installs stay missing in this release.
 - **You want it gone.** Run `promptreports undo`.
 - **A step stopped with a message about the RepoOps adopt engine or rotation.** Those are the parts listed above as not available yet.
 
