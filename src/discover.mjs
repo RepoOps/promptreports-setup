@@ -19,6 +19,7 @@ const AI_TOOLS = [
   ["Cursor", ".cursor"],
   ["Copilot", ".config/github-copilot"],
   ["Devin", ".devin"],
+  ["Factory Droid", ".factory"],
 ];
 
 function isLink(p) {

@@ -11,8 +11,8 @@ import { supportsOAuth } from "./services.mjs";
 import { Family, FAMILY_MCP_URL } from "./family.mjs";
 import { putKeyInVault } from "./vault.mjs";
 import { offerRotation } from "./rotate.mjs";
-import { assistantSteps, extraDoors, ENTRY, ENTRY_NAME } from "./assistants.mjs";
-import { setKey } from "./jsonfile.mjs";
+import { assistantSteps, extraDoors } from "./assistants.mjs";
+import { connectSystem } from "./connect.mjs";
 import { memoryStep, applyMemory } from "./memory.mjs";
 import { seedEntries, renderPage } from "./seed.mjs";
 import { jobFor, JOB_NAME } from "./schedule.mjs";
@@ -20,6 +20,8 @@ import { loadEngine } from "./engine.mjs";
 import { readState, writeState } from "./state.mjs";
 import { signIn as realSignIn } from "./signin.mjs";
 
+export const READ_SIGN_IN = "promptreports:read";
+export const WRITE_SIGN_IN = "promptreports:read promptreports:write";
 export const SEED_PAGE = join(".claude", "brain", "sources.md");
 
 function run(cmd) {
@@ -33,7 +35,7 @@ export function buildPlan({ found, services, home, repos, engine, platform = pro
   const assistants = assistantSteps({ tools: found.tools, home });
   for (const a of assistants) {
     steps.push({ id: `assistant:${a.tool}`, file: a.file, group: "Assistants", secret: false, title: `Connect ${a.tool} to the one family server`,
-      calls: [`POST ${FAMILY_MCP_URL} register_agent (${a.tool})`], writes: a.file ? [`${a.file} (key ${a.path.join(".")} = ${FAMILY_MCP_URL})`] : [], note: a.note, state: a.action });
+      calls: [`register ${a.tool} as its own agent, then you approve its scopes in the browser`], writes: a.file ? [`${a.file} (the local "promptreports" server; ${a.reach}; no key)`] : [], note: a.note, state: a.action, system: a.system });
   }
   for (const repo of repos) {
     const mem = memoryStep(repo.path);
@@ -63,18 +65,25 @@ export function renderPlan(steps, { extra = [] } = {}) {
   return out.join("\n");
 }
 
-export async function setup({ argv = [], env = process.env, stdin = process.stdin, stdout = process.stdout, home, roots, fetch, ask, out = (s) => stdout.write(`${s}\n`), openUrl, signIn = realSignIn, engine, runCommand = run, familyFactory } = {}) {
+export async function setup({ argv = [], env = process.env, stdin = process.stdin, stdout = process.stdout, home, roots, fetch, ask, out = (s) => stdout.write(`${s}\n`), openUrl, signIn = realSignIn, engine, runCommand = run, familyFactory, askSecret, connect = connectSystem } = {}) {
   assertPerson({ env, stdin, stdout });
   const yes = argv.includes("--yes");
   const eng = engine ?? await loadEngine();
-  const { credential } = await signIn({ openUrl: openUrl || ((u) => out(`Open this link to sign in:\n\n  ${u}\n`)), fetch });
-  const family = familyFactory ? familyFactory(credential) : new Family({ credential, fetch });
+  const familyWith = async (scope) => {
+    const { credential } = await signIn({ openUrl: openUrl || ((u) => out(`Open this link to sign in:\n\n  ${u}\n`)), fetch, scope });
+    return familyFactory ? familyFactory(credential) : new Family({ credential, fetch });
+  };
+  // Reading what is there needs no write scope. A second sign-in asks for it only when a confirmed step writes.
+  const family = await familyWith(READ_SIGN_IN);
+  let writer;
+  const writeFamily = async () => (writer ??= await familyWith(WRITE_SIGN_IN));
   const services = await family.services();
   const found = discover({ home, roots, services });
   const repos = found.repos.filter((r) => existsSync(join(r.path, ".git")));
   const picked = yes ? repos.slice(0, 1) : await pickRepos({ repos, ask, out });
   const steps = buildPlan({ found, services, home, repos: picked, engine: eng });
   const extra = extraDoors(found.mcp).map((m) => `Found a per-product MCP entry (${m.name}, ${m.url}). Setup adds one family entry and leaves yours; remove the extra ones when you are ready.`);
+  if (steps.some((s) => s.id.startsWith("brain:") || s.id.startsWith("service:"))) extra.push("The brain and service steps change your account: you sign in a second time and allow writes, only for them.");
   out(renderPlan(steps, { extra }));
   const go = yes ? true : /^y/i.test(await ask("\nRun the steps above that do not move a secret? (y/N) "));
   const state = readState(home);
@@ -85,19 +94,19 @@ export async function setup({ argv = [], env = process.env, stdin = process.stdi
       if (s.secret) {
         const a = await ask(`${s.title}? Send the value to the vault now (y/N) `);
         if (!/^y/i.test(a)) { result.skipped.push(s.id); continue; }
-        const { label } = await putKeyInVault({ family, service: s.service, file: s.file, keyName: s.names[0] });
+        const { label } = await putKeyInVault({ family: await writeFamily(), service: s.service, file: s.file, keyName: s.names[0] });
         const r = await offerRotation({ names: s.names, file: s.file, rotator: eng.rotator });
         out(`Stored ${label}.`);
         for (const l of r.lines) out(l);
         if (!r.available) out(r.message);
       } else if (s.id.startsWith("assistant:")) {
-        await doAssistant({ s, family, home, state, found });
+        await doAssistant({ s, argv, connect, home, env, stdin, stdout, ask, askSecret, out, fetch, state });
       } else if (s.id.startsWith("brain:")) {
-        await doBrain({ s, picked, eng, family, home, state, runCommand });
+        await doBrain({ s, picked, eng, family: await writeFamily(), home, state, runCommand });
       } else if (s.id === "links") {
         await doLinks({ family, state, repos: picked, out });
       } else if (s.id.startsWith("service:")) {
-        const r = await family.call("connect_service", { kind: "url", url: s.service.url || `https://${s.service.id}`, label: s.service.id });
+        const r = await (await writeFamily()).call("connect_service", { kind: "url", url: s.service.url || `https://${s.service.id}`, label: s.service.id });
         out(r.sign_in_url ? `Finish ${s.service.id} in your browser: ${safeText(r.sign_in_url, 300)}` : `${s.service.id} connected.`);
       }
       result.ran.push(s.id);
@@ -120,14 +129,14 @@ async function pickRepos({ repos, ask, out }) {
   return idx.map((i) => repos[i]);
 }
 
-async function doAssistant({ s, family, home, state }) {
-  const tool = s.id.slice("assistant:".length);
+// One agent per assistant, through the local server: the same flow as `setup --assistant`.
+async function doAssistant({ s, argv, connect, home, state, ...io }) {
   if (!s.writes.length || s.state === "present") return;
-  const file = s.file;
-  const id = await family.registerAgent({ name: `${tool} on this machine`, kind: "coding-assistant" });
-  const rec = setKey(file, ["mcpServers", ENTRY_NAME], ENTRY);
-  if (rec) state.writes.push(rec);
-  if (id) state.links[`agent:${tool}`] = id;
+  const r = await connect({ argv: ["--user", ...argv.filter((a) => a === "--allow-writes")], system: s.system, home, ...io });
+  if (!r.done) throw new Error("not connected yet; run promptreports setup --assistant " + s.system);
+  // connect records its own writes; keep them when this run writes its state.
+  state.writes.push(...readState(home).writes.filter((w) => w.system === s.system && !state.writes.some((x) => x.system === w.system && x.file === w.file)));
+  state.links[`agent:${s.id.slice("assistant:".length)}`] = r.agentId;
 }
 
 async function doBrain({ s, picked, eng, family, home, state, runCommand }) {
