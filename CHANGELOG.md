@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.1.5
+
+This release also carries everything under 0.1.4, which was staged on npm and not released.
+
+Added:
+
+- Every `policyascode` command. The package depends on `policyascode` 0.10.0 and runs its CLI. `setup`, `doctor` and `mcp` mean something else here, so policyascode's are under `promptreports policyascode <command>`.
+- Before sign-in, setup says what is free, what needs a plan and what needs your own model key.
+- In your home folder or outside a git repository, setup warns and stops unless you answer yes.
+- Every config write in the plan says how far it reaches.
+- Setup and the README say what your plan's request pool counts today.
+
+Fixed:
+
+- Setup reads the family server's list of services, so it offers the services your `.env` files name.
+- Setup no longer builds an address from a service's name. It sends a key only to an address the server or the package names, and says so when there is none.
+
+Coming, not in this release:
+
+- Registering an agent with a typed code. Today you paste a promptcompute API key once.
+- The brain step (the RepoOps adopt engine is not bundled).
+- Key rotation, stage profiles and the gap check.
+
 ## 0.1.4
 
 Fixed:

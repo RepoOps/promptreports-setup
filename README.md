@@ -12,7 +12,7 @@ It shows names of what it finds. It never shows values.
 
 ## Status
 
-The current release is 0.1.4. Version 0.1.0 was the first. Each release is built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not. [CHANGELOG.md](./CHANGELOG.md) says what changed.
+The current release is 0.1.5. Version 0.1.0 was the first. Each release is built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not. [CHANGELOG.md](./CHANGELOG.md) says what changed.
 
 What works:
 
@@ -21,6 +21,8 @@ What works:
 - A local server that signs each call as an agent, with its key in your operating system key store. The product tools (memory, RepoOps, CommitOps, Sales as Code, AI Source of Truth) need it.
 - One `promptreports` entry for Claude Code, Codex, Cursor, GitHub Copilot or Factory Droid. For another MCP client, setup prints the entry for you to add.
 - `promptreports doctor` and `promptreports undo`.
+- Every `policyascode` command, from the `policyascode` package this one depends on. It is free, works offline and needs no account. See [Commands](#commands).
+- Offering the services your `.env` files name. Setup offers OAuth first. It sends a key only to an address the family server or this package names, and says so when there is none. The package names addresses for Atlassian, GitHub, HubSpot, Linear, Notion, Sentry and Stripe. Tested with stand-ins, not yet against the live family.
 
 What has not been shown yet: a person finishing the sign-in with this release, and any assistant calling the live family through the local server. Both are tested with stand-ins only.
 
@@ -28,7 +30,6 @@ What does not work yet:
 
 - Registering an agent with a typed code. Until it is switched on, setup asks you to paste a promptcompute API key once.
 - The brain step. The RepoOps adopt engine is not in this package, so that step stops with a message after the second sign-in. It installs no hooks, lessons blocks, pages, memory setting or nightly job, and `doctor` reports "half on".
-- Offering your services. Setup does not read the family's list of services correctly, so it names none and moves no key.
 - Rotating a key. It fails closed with "Rotation is not available yet".
 - Stage profiles (founder, startup, growth, enterprise) and the gap check. These are designed and not built.
 
@@ -71,10 +72,8 @@ The server signs only for `accounts.promptreports.ai`, `mcp.promptreports.ai` an
 
 These are not in this release, and none has a date. When one ships it moves up into "What works" at the release that carries it, and this section is rewritten at every release.
 
-- **Every `policyascode` command from this package.** `promptreports` would depend on `policyascode` and run its commands, with no second copy of the code. Today you run it on its own, with `npx policyascode`.
 - **Registering an agent with a typed code,** with no API key to paste.
 - **The brain step,** once the RepoOps adopt engine ships in this package: hooks, lessons blocks, pages that cite their source files and the nightly job.
-- **Offering the services your `.env` files name,** by OAuth first, or by one call that hands a key to the family vault if you say yes.
 - **One ordered flow from a new account to a first working run.** Account creation or sign-in, joining an existing organization instead of creating a second one, plan and payment, discovery, policy, the brain, keys and connections, connecting each assistant, and a proof run that shows a new assistant working in each product. Each step would have a target time; a target is a measure for us, never a promise to you.
 - **Stage profiles and the gap check.** You pick founder, startup, growth or enterprise on the plan screen, and setup names what is missing for that stage (no approvals, secrets in `.env` files, no run contracts) before it turns anything on. It would show a plan first and never change a file without showing the change.
 - **Reading the master plan `policyascode` writes.** If your repo has one, setup would start from it. If not, it would tell you the step that makes one.
@@ -87,9 +86,12 @@ These are not in this release, and none has a date. When one ships it moves up i
 - Node 20 or newer.
 - A terminal that you are using. Setup refuses to run without one.
 - A PromptReports account. You create it, or sign in to it, in your browser during setup. Customers in the United States only for now.
+- A PromptReports plan for the hosted products. Today your pool counts workflow runs and a few named extras, and activity in the other products is recorded and not charged.
 - Optional, and first in the family: `npx policyascode init`. It is offline, needs no account, and writes a `POLICY.md` for your repo.
 
 ## What happens when you run it
+
+Before it signs you in, setup says what is free, what needs a plan and what needs your own model key. In your home folder, or outside a git repository, it warns you and stops unless you answer yes. Every file in the plan says how far it reaches: this repo, or this user on this machine.
 
 1. **Sign in.** Your browser opens at PromptReports ID, from a link setup prints. Setup uses OAuth with PKCE and a loopback callback, so no password or card ever goes through the terminal. It asks to read.
 2. **Discover.** It lists the AI tools on the machine, local repos, MCP server names in your config files, and the variable names in files such as `.env` and `.env.local`. It cuts each line at the first equals sign and keeps the name.
@@ -110,24 +112,26 @@ You can stop at any step. A second run changes nothing that is already in place.
 | Command | What it does |
 | --- | --- |
 | `promptreports setup` | The setup described above. It refuses to run in CI, without a terminal, and inside an agent session. |
-| `promptreports setup --assistant <name>` | Connects one assistant or system as its own agent (source only, see above). With `--allow-writes`, it also asks for the two write scopes. |
+| `promptreports setup --assistant <name>` | Connects one assistant or system as its own agent. With `--allow-writes`, it also asks for the two write scopes. |
 | `promptreports mcp --system <name>` | The local signing server an MCP client starts. |
 | `promptreports serve --system <name>` | The same calls as a local API on `127.0.0.1`. |
 | `promptreports doctor` | Reports the state of the brain loop for the current repo. It changes nothing. |
 | `promptreports undo` | Removes only what setup wrote. If you changed an entry that setup wrote, undo leaves your version. |
+| `promptreports init`, `scan`, `build`, `test` and the other `policyascode` commands | Runs `policyascode` with the same arguments and exit code. `promptreports --help` lists them. |
+| `promptreports policyascode <command>` | Any `policyascode` command. Use it for its `setup`, `doctor` and `mcp`, which share a name with commands above. |
 | `workflows`, `login`, `logout`, `mcp` without `--system`, `install`, `uninstall`, `verify`, `model-keys` | These belong to the `promptcompute` package. `promptreports` does not run them; it prints the line that does, `npx -p promptcompute promptreports <command>`. |
 
 ## What it reads, sends and writes
 
-**Reads.** Names only: AI tools, repos, MCP server names and variable names. Discovery skips links, runs no program, and stops at a depth, a file count and a time limit. It reads no value from your `.env` files in this release.
+**Reads.** Names only: AI tools, repos, MCP server names and variable names. Discovery skips links, runs no program, and stops at a depth, a file count and a time limit. It reads a value from a `.env` file only to hand that key to the family vault, after you say yes to that service.
 
-**Sends.** Only the calls the plan screen listed, to PromptReports and promptcompute hosts. It signs you in, asks which services exist, registers your assistants as agents and reads one approval record. It never follows a redirect, never retries a key at another host, and error text carries the tool and the status, never a body.
+**Sends.** Only the calls the plan screen listed, to PromptReports and promptcompute hosts. It signs you in, asks which services exist, registers your assistants as agents, connects the services you say yes to and reads one approval record. It never follows a redirect, never retries a key at another host, and error text carries the tool and the status, never a body.
 
 **Writes.** The files the plan listed, the agent's key in your key store, and records in `~/.promptreports/` that never live in a repo. It never edits or deletes a `.env` file.
 
 ## Why you can trust it
 
-- **No install script and no dependencies.** Installing the package runs nothing. A test fails the build if either appears.
+- **No install script and one dependency.** The dependency is `policyascode`, pinned to one version, which has no dependencies and no install script. Installing the packages runs nothing. A test fails the build if an install script or a second dependency appears.
 - **It cannot be started by text in a file.** Setup refuses in CI, with no terminal, and inside an agent session, so a hostile file or an injected instruction cannot start it.
 - **No value leaves in the open.** A key found in a file is never printed, logged, written, passed as an argument or put in an error. Tests plant fake keys for ten services and check each of those places.
 - **Hostile names print safely.** Terminal and direction codes are stripped from names before they print, and links are never followed.
@@ -137,12 +141,13 @@ Check it yourself:
 
 ```
 npm view promptreports scripts dependencies
+npm view policyascode@0.10.0 scripts dependencies
 npm pack promptreports --dry-run
 npm install promptreports
 npm audit signatures
 ```
 
-The first shows that there is no install script and no dependency, and the second lists exactly what is in the package. After you install it in a project, the last one verifies the signatures and provenance of what you installed.
+The first two show that there is no install script and that `policyascode` is the only dependency, and `npm pack` lists exactly what is in the package. After you install it in a project, the last one verifies the signatures and provenance of what you installed.
 
 ## If something goes wrong
 
