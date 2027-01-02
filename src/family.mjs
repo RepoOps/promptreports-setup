@@ -31,7 +31,7 @@ export class Family {
     const res = await this._fetch(this.url, {
       method: "POST",
       redirect: "error", // never followed to another host
-      headers: { "content-type": "application/json", accept: "application/json", authorization: `Bearer ${this._credential}` },
+      headers: { "content-type": "application/json", accept: "application/json, text/event-stream", authorization: `Bearer ${this._credential}` }, // the server answers 406 without both
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: tool, arguments: args } }),
     }).catch(() => { throw new FamilyError("network", `the family server did not answer ${tool}`); });
     // Error text names the tool and the status only: never the request body, never the response body.

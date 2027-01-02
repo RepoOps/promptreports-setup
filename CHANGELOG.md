@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.6
+
+Fixed:
+
+- After sign-in, setup stopped with `list_connectors failed with status 406`. Calls to the family server now accept both JSON and an event stream, which the server requires.
+
+Added:
+
+- `promptreports connect --from master-plan.html` makes a hosted plan from the data inside the file, with no repository access, and checks that the hosted snapshot id is the file's. It needs the hosted plan switched on, which it is not yet.
+
 ## 0.1.5
 
 This release also carries everything under 0.1.4, which was staged on npm and not released.

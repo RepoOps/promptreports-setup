@@ -12,11 +12,11 @@ It shows names of what it finds. It never shows values.
 
 ## Status
 
-The current release is 0.1.5. Version 0.1.0 was the first. Each release is built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not. [CHANGELOG.md](./CHANGELOG.md) says what changed.
+The current release is 0.1.6. Version 0.1.0 was the first. Each release is built and signed by GitHub Actions; see the Provenance section on this page. Version 0.0.1 was a placeholder that held the name. This package is early, and this README says what works and what does not. [CHANGELOG.md](./CHANGELOG.md) says what changed.
 
 What works:
 
-- Sign-in at PromptReports ID. Setup prints a link that PromptReports ID accepts for this package. In 0.1.3 the sign-in did not complete.
+- Sign-in at PromptReports ID. Setup prints a link that PromptReports ID accepts for this package. In 0.1.3 the sign-in did not complete. In 0.1.5 it completed, and setup then stopped with `list_connectors failed with status 406`.
 - Name-only discovery of your AI tools, repos and MCP server names, and a plan screen that lists calls and files before anything runs.
 - A local server that signs each call as an agent, with its key in your operating system key store. The product tools (memory, RepoOps, CommitOps, Sales as Code, AI Source of Truth) need it.
 - One `promptreports` entry for Claude Code, Codex, Cursor, GitHub Copilot or Factory Droid. For another MCP client, setup prints the entry for you to add.
@@ -24,7 +24,7 @@ What works:
 - Every `policyascode` command, from the `policyascode` package this one depends on. It is free, works offline and needs no account. See [Commands](#commands).
 - Offering the services your `.env` files name. Setup offers OAuth first. It sends a key only to an address the family server or this package names, and says so when there is none. The package names addresses for Atlassian, GitHub, HubSpot, Linear, Notion, Sentry and Stripe. Tested with stand-ins, not yet against the live family.
 
-What has not been shown yet: a person finishing the sign-in with this release, and any assistant calling the live family through the local server. Both are tested with stand-ins only.
+What has not been shown yet: a person getting past the sign-in to the end of setup with this release, and any assistant calling the live family through the local server. Both are tested with stand-ins only.
 
 What does not work yet:
 
@@ -115,6 +115,7 @@ You can stop at any step. A second run changes nothing that is already in place.
 | `promptreports setup --assistant <name>` | Connects one assistant or system as its own agent. With `--allow-writes`, it also asks for the two write scopes. |
 | `promptreports mcp --system <name>` | The local signing server an MCP client starts. |
 | `promptreports serve --system <name>` | The same calls as a local API on `127.0.0.1`. |
+| `promptreports connect --from master-plan.html` | Makes a hosted plan from the file alone and checks it has the file's snapshot id. It shows the calls and asks first, takes an API key with `plan:read` and `plan:write`, and leaves the file as it is. The hosted service has this switched off today, so it says so and sends no plan. |
 | `promptreports doctor` | Reports the state of the brain loop for the current repo. It changes nothing. |
 | `promptreports undo` | Removes only what setup wrote. If you changed an entry that setup wrote, undo leaves your version. |
 | `promptreports init`, `scan`, `build`, `test` and the other `policyascode` commands | Runs `policyascode` with the same arguments and exit code. `promptreports --help` lists them. |
