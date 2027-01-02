@@ -4,6 +4,7 @@
 // The agent that asks for a connection never sees the value: this runs in a person's
 // own terminal and returns only { ok, label }.
 import { lstatSync, openSync, readSync, closeSync, fstatSync } from "node:fs";
+import { addressFor } from "./services.mjs";
 
 function readValue(file, keyName) {
   if (lstatSync(file).isSymbolicLink()) throw new Error("that file is a link; skipped");
@@ -26,10 +27,12 @@ function readValue(file, keyName) {
  */
 export async function putKeyInVault({ family, service, file, keyName, label }) {
   const lbl = label || `${service.id} (promptreports setup)`;
+  const url = addressFor(service);
+  if (!url) throw new Error(`no address is named for ${service.id}; the key was not sent`);
   let value = readValue(file, keyName);
   if (!value || value.length < 4) throw new Error("the file holds no usable value for that name");
   try {
-    await family.call("connect_service", { kind: "mcp_key", url: service.url || `https://${service.id}`, header_name: service.header_name || "Authorization", key: value, label: lbl });
+    await family.call("connect_service", { kind: "mcp_key", url, header_name: service.header_name || "Authorization", key: value, label: lbl });
   } finally {
     value = null;
   }

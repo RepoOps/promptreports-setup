@@ -10,6 +10,7 @@ import { CLIENTS, targets, serverCommand, writeEntry, tomlBlock, entryFor } from
 import { checkSystem, keyAccount, readRecord, writeRecord } from "./systems.mjs";
 import { createRelay, loadSystemAgent } from "./bridge.mjs";
 import { readState, writeState } from "./state.mjs";
+import { preface, THIS_USER } from "./preface.mjs";
 
 export const API_KEY_VAR = "PROMPTCOMPUTE_API_KEY";
 const NAMES = { "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", copilot: "GitHub Copilot", droid: "Factory Droid" };
@@ -35,9 +36,10 @@ async function chooseTarget({ client, list, argv, ask, out }) {
   return list[a - 1];
 }
 
-export async function connectSystem({ argv = [], system, env = process.env, stdin = process.stdin, stdout = process.stdout, home, cwd = process.cwd(), ask, askSecret, out = (s) => stdout.write(`${s}\n`), fetch, platform = process.platform, exec, sleep, now, check = checkConnection, host = hostname() }) {
+export async function connectSystem({ argv = [], system, env = process.env, stdin = process.stdin, stdout = process.stdout, home, cwd = process.cwd(), ask, askSecret, out = (s) => stdout.write(`${s}\n`), fetch, platform = process.platform, exec, sleep, now, check = checkConnection, host = hostname(), prefaced = false }) {
   assertPerson({ env, stdin, stdout });
   checkSystem(system);
+  if (!prefaced && !(await preface({ cwd, home, ask, out }))) return { done: false };
   const list = targets(system, { home, cwd });
   const target = list.length ? await chooseTarget({ client: system, list, argv, ask, out }) : null;
   const cmd = serverCommand(system, { platform });
@@ -55,6 +57,7 @@ export async function connectSystem({ argv = [], system, env = process.env, stdi
   out(`This connects ${NAMES[system] ?? system} to the PromptReports family as its own agent. Nothing has run yet.`);
   out("");
   out(record.key_store ? "  key:   already kept, used again" : "  key:   a new Ed25519 key, kept in your operating system key store, never in a file in plain form");
+  out(`         (the key store is for ${THIS_USER})`);
   if (!record.version_id && !apiKeyGiven) {
     out(`  call:  ${ISSUER} (register the agent "${name}" and its public key: you type a code in your browser and approve these scopes: ${scopes.join(" ")})`);
     out(`  or:    ${API_ORIGIN}/v1/agents with a key you paste once, if the server does not offer the code yet, then you approve the scopes`);
@@ -63,9 +66,10 @@ export async function connectSystem({ argv = [], system, env = process.env, stdi
     if (!approved) out(`  call:  ${ISSUER} (you approve these scopes in your browser: ${scopes.join(" ")})`);
   }
   out(`  call:  ${MCP_URL} (one whoami to check it works)`);
-  out(`  write: ${home}/.promptreports/agents/${system}.json (ids only; this user, this machine)`);
+  out(`  write: ${home}/.promptreports/agents/${system}.json (ids only; ${THIS_USER})`);
   if (target) out(`  write: ${target.file}, the "promptreports" server (${target.reach}); an earlier entry of that name is replaced and undo puts it back`);
   else out(`  write: no client file. You add the entry printed at the end to ${system} yourself.`);
+  if (target) out(`  write: ${home}/.promptreports/state.json (what setup wrote, for undo; ${THIS_USER})`);
   if (!/^y/i.test(await ask("\nGo on? (y/N) "))) return { done: false };
 
   const save = () => writeRecord(home, system, record);

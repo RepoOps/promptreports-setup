@@ -1,5 +1,7 @@
 // The one door. Every family call goes to the one family MCP server (or the family
 // API it fronts) with one credential. This package never calls a per-product endpoint.
+import { connectable } from "./services.mjs";
+
 export const FAMILY_MCP_URL = "https://mcp.promptreports.ai/mcp";
 export const FAMILY_HOST = "mcp.promptreports.ai";
 // OAuth sign-in and the registry reads use the family API, the same operations as
@@ -40,16 +42,13 @@ export class Family {
     return c ?? {};
   }
 
-  /** The family connectors registry (list_connectors). */
+  /** The services an env file can name, from the family connectors registry (list_connectors). */
   async services() {
-    const r = await this.call("list_connectors", {});
-    return Array.isArray(r) ? r : r.connectors || r.items || [];
+    return connectable(rows(await this.call("list_connectors", {})));
   }
 
   async hasConnection(label) {
-    const r = await this.call("list_connections", {});
-    const items = Array.isArray(r) ? r : r.connections || r.items || [];
-    return items.some((c) => c.label === label || c.service === label);
+    return rows(await this.call("list_connections", {})).some((c) => c.label === label);
   }
 
   /** Register an assistant as an agent with its own identity (19.11). Returns the agent id only. */
@@ -57,5 +56,9 @@ export class Family {
     const r = await this.call("register_agent", { name, kind });
     return r.agent_id || r.id || null;
   }
+}
+/** The rows of a list answer: the family server puts them in `data`. */
+export function rows(answer) {
+  return Array.isArray(answer?.data) ? answer.data : [];
 }
 function tryJson(t) { try { return JSON.parse(t); } catch { return null; } }

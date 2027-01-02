@@ -10,11 +10,14 @@ import { connectSystem } from "./connect.mjs";
 import { createRelay, loadSystemAgent, serveStdio } from "./bridge.mjs";
 import { newLocalToken, serveLocalApi, TOKEN_VAR } from "./localapi.mjs";
 import { checkSystem } from "./systems.mjs";
+import { FORWARDED, runPolicy } from "./policy.mjs";
 
 const USAGE = `promptreports setup [--assistant droid|claude-code|codex|cursor|copilot|<name>] [--user|--project] [--allow-writes]
 promptreports mcp --system <name>              the local server your MCP client starts
 promptreports serve --system <name> [--port N] the same calls as a local API, for systems without MCP
 promptreports doctor | undo [--assistant <name>]
+promptreports <policyascode command>           ${FORWARDED.join(", ")}
+promptreports policyascode <command>           any policyascode command, with its setup, doctor and mcp
 Run \`npx promptreports setup\` yourself, in your own terminal.`;
 
 const flag = (args, name) => {
@@ -47,6 +50,8 @@ function terminal() {
 
 export async function main(argv = process.argv.slice(2)) {
   const [cmd, ...rest] = argv;
+  if (cmd === "policyascode") return runPolicy(rest);
+  if (FORWARDED.includes(cmd)) return runPolicy(argv);
   const home = homedir();
   if (cmd === "setup") {
     assertPerson();
