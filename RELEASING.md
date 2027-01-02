@@ -6,7 +6,7 @@ Releases are published from CI only. Nobody publishes from a laptop, and there i
 
 1. The package source is synced into this repository from the PromptReports repository by a pull request here. A person reviews that pull request, which shows exactly what will ship.
 2. When the pull request merges and `package.json` changes on `main`, the workflow `.github/workflows/release-promptreports.yml` runs in the `npm-release` environment.
-3. The workflow runs `scripts/check-release.mjs`. It fails the release if the package has an install script, a dependency, the wrong name or license, or is missing its README, LICENSE or SECURITY.md.
+3. The workflow runs `scripts/check-release.mjs`. It fails the release if the package has an install script, any dependency other than `policyascode` at an exact version, the wrong name or license, or is missing its README, LICENSE or SECURITY.md.
 4. The workflow runs `npm stage publish`. This stages the version on npm. It is **not public** yet.
 5. A maintainer approves the staged version with two-factor sign-in. Until then nobody can install it.
 

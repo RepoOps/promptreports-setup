@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Runs in the release workflow before anything is staged. It fails the release when the
-// package breaks the rules the README states: no install script, no dependency, and a
+// package breaks the rules the README states: no install script, no dependency but policyascode, and a
 // license, a README and a security policy that ship with it.
 import { existsSync, readFileSync } from "node:fs";
 
@@ -10,9 +10,13 @@ const problems = [];
 for (const hook of ["preinstall", "install", "postinstall", "prepare", "prepublish", "preprepare", "postprepare"]) {
   if (pkg.scripts && Object.hasOwn(pkg.scripts, hook)) problems.push(`package.json has an install-time script: ${hook}`);
 }
-for (const field of ["dependencies", "optionalDependencies", "peerDependencies", "bundleDependencies", "bundledDependencies"]) {
+for (const field of ["optionalDependencies", "peerDependencies", "bundleDependencies", "bundledDependencies"]) {
   const v = pkg[field];
   if (Array.isArray(v) ? v.length : v && Object.keys(v).length) problems.push(`package.json lists ${field}`);
+}
+// One dependency is allowed, policyascode at one exact version. It has none of its own.
+for (const [name, version] of Object.entries(pkg.dependencies ?? {})) {
+  if (name !== "policyascode" || !/^\d+\.\d+\.\d+$/.test(version)) problems.push(`package.json lists a dependency other than policyascode at an exact version: ${name}@${version}`);
 }
 if (pkg.name !== "promptreports") problems.push(`the package name is ${pkg.name}, not promptreports`);
 if (pkg.license !== "MIT") problems.push(`the license field is ${pkg.license}, not MIT`);
