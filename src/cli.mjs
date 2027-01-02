@@ -7,6 +7,7 @@ import { setup } from "./setup.mjs";
 import { doctor } from "./doctor.mjs";
 import { undo } from "./undo.mjs";
 import { connectSystem } from "./connect.mjs";
+import { connectFromFile } from "./plan.mjs";
 import { createRelay, loadSystemAgent, serveStdio } from "./bridge.mjs";
 import { newLocalToken, serveLocalApi, TOKEN_VAR } from "./localapi.mjs";
 import { checkSystem } from "./systems.mjs";
@@ -16,6 +17,7 @@ const USAGE = `promptreports setup [--assistant droid|claude-code|codex|cursor|c
 promptreports mcp --system <name>              the local server your MCP client starts
 promptreports serve --system <name> [--port N] the same calls as a local API, for systems without MCP
 promptreports doctor | undo [--assistant <name>]
+promptreports connect --from master-plan.html  make the hosted plan from the file (switched off today)
 promptreports <policyascode command>           ${FORWARDED.join(", ")}
 promptreports policyascode <command>           any policyascode command, with its setup, doctor and mcp
 Run \`npx promptreports setup\` yourself, in your own terminal.`;
@@ -51,6 +53,12 @@ function terminal() {
 export async function main(argv = process.argv.slice(2)) {
   const [cmd, ...rest] = argv;
   if (cmd === "policyascode") return runPolicy(rest);
+  // `connect --from <file>` is this package's; every other `connect` is policyascode's.
+  if (cmd === "connect" && rest.includes("--from")) {
+    const term = terminal();
+    try { return (await connectFromFile({ argv: rest, ask: term.ask, askSecret: term.askSecret })).done ? 0 : 1; }
+    finally { term.close(); }
+  }
   if (FORWARDED.includes(cmd)) return runPolicy(argv);
   const home = homedir();
   if (cmd === "setup") {
